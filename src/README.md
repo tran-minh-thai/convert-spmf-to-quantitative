@@ -41,3 +41,77 @@ A critical requirement for peer-reviewed academic publications is that experimen
 Each line represents a transaction sequence. Itemsets are separated by `-1`, and the entire sequence is terminated by `-2`.
 ```text
 item1 item2 -1 item3 -1 -2
+
+Note: These raw text files should be downloaded directly from the official SPMF dataset repository.
+
+Output Format (QSDB Standard)
+Upon execution, the tool populates the datasets/ directory with two distinct files per dataset:
+
+1. Quantitative Sequence File (<dataset_name>_seq.txt)
+Each item ID is appended with its generated quantity enclosed in square brackets []. Structural delimiters (-1 and -2) are preserved.
+
+Plaintext
+item1[q1] item2[q2] -1 item3[q3] -1 -2
+Example: 1[2] 2[1] -1 3[5] -1 -2
+
+2. External Utility Information File (<dataset_name>_eui.txt)
+A separate registry detailing the standalone profit value for every unique item present in the database, ordered chronologically by Item ID. The standard colon : delimiter is utilized.
+
+Plaintext
+# ItemID:Profit (Log-Normal Distribution seed=42)
+item1:profit1
+item2:profit2
+Example: 1:15\n2:142\n3:8
+
+🚀 4. Execution & Usage Guide
+Prerequisites
+Ensure the Java Development Kit (JDK 8 or higher) is installed on your local environment.
+
+Structure your project root directory as follows:
+
+Plaintext
+📂 project-root/
+├── 📄 SPMF_Converter.java
+└── 📂 datasets/
+    ├── 📄 BMS1_SPMF.txt
+    ├── 📄 SIGN.txt
+    └── (Other raw .txt datasets downloaded from the SPMF website)
+Running the Converter
+Open your terminal or command prompt at the project root directory and execute the following sequential commands:
+
+Bash
+# Step 1: Compile the Java source code
+javac SPMF_Converter.java
+
+# Step 2: Run the compiled class
+java SPMF_Converter
+Terminal Output Log
+Plaintext
+========== BẮT ĐẦU CHUYỂN ĐỔI ĐỒNG LOẠT ==========
+[*] Random seed = 42 (kết quả tái tạo được)
+[OK] Đã chuyển đổi: BMS1_SPMF.txt (3340 items)
+[OK] Đã chuyển đổi: SIGN.txt (267 items)
+...
+==================================================
+Once completed, navigate to the datasets/ folder to verify the creation of the <name>_seq.txt and <name>_eui.txt pairs.
+
+📊 5. Pre-configured Datasets
+The main method is pre-programmed to automatically process an array of widely used benchmark datasets available on the SPMF repository:
+
+BMS1_SPMF.txt
+
+E_SHOP.txt
+
+KOSARAK.txt
+
+ONLINE_RETAIL_II_ALL.txt
+
+FIFA.txt
+
+LEVIATHAN.txt
+
+SIGN.txt
+
+ONLINE_RETAIL_II_BEST.txt
+
+Developer Tip: To process a new dataset downloaded from
