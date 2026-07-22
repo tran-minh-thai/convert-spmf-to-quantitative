@@ -28,3 +28,16 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+### Datasets — never tracked here ###
+# Raw SPMF inputs and converted databases both stay out of this repository. Download the raw
+# files from SPMF; take the converted ones from the huspm-datasets releases. Keeping data out
+# of the code repository is what stops several studies drifting onto different copies of the
+# same dataset.
+Datasets/
+datasets/
+*_seq.txt
+*_eui.txt
+
+### IDE project files ###
+.idea/
+*.iml
